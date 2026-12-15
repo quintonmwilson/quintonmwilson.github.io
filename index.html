@@ -252,18 +252,22 @@
       <article class="project featured">
         <div class="project-head">
           <h3>Hospital Readmission Prediction (MIMIC-IV)</h3>
-          <span class="status">In progress</span>
+          <span class="status">EDA complete · modeling next</span>
         </div>
-        <p>Predicting 30-day hospital readmission for adult inpatients using MIMIC-IV, a de-identified clinical database from Beth Israel Deaconess Medical Center. The goal is a model that shows care teams why a patient is at risk, not just a score.</p>
+        <p>Predicting 30-day hospital readmission for adult inpatients using MIMIC-IV, a credentialed-access clinical database from Beth Israel Deaconess Medical Center. The goal is a model that shows care teams why a patient is at risk, not just a score.</p>
         <ul class="metrics">
-          <li>Defining the adult inpatient cohort and 30-day readmission outcome from longitudinal EHR data: encounters, vitals, labs and ICD-10 diagnosis codes</li>
-          <li>Extraction and feature pipeline built in SQL on Google BigQuery, with exploratory analysis in Python</li>
-          <li>Next: XGBoost and Random Forest risk models with SHAP explainability to surface interpretable risk drivers</li>
+          <li>Defined a 528,634-admission cohort (216,787 patients) from 546,038 raw admissions; 30-day readmission rate of 20.5%</li>
+          <li>Found prior hospital utilization is the strongest signal by a wide margin (AUROC 0.65) — readmission risk ranges from 14% with no prior admissions in the past year to 56% with six or more</li>
+          <li>Patients readmitted within 30 days die within the following year at nearly 3x the rate of first-time admissions (19.1% vs. 7.3%), even after excluding in-hospital deaths</li>
+          <li>Next: XGBoost and Random Forest risk models with SHAP explainability, built on these cohort and feature-screening decisions</li>
         </ul>
         <div class="tags">
           <span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">EHR data</span>
         </div>
-        <!-- Add a link here once the repository is public -->
+        <div class="links">
+          <a href="https://medium.com/@theinvestorq/what-528-000-hospital-admissions-taught-me-about-readmission-risk-b1d89d222d10" target="_blank" rel="noopener">EDA write-up on Medium →</a>
+          <!-- Add GitHub link once mimic-iv-readmission repo exists -->
+        </div>
       </article>
 
       <article class="project">
