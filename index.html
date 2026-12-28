@@ -219,7 +219,7 @@
       <div class="stats">
         <div class="stat"><b>8 yrs</b><span>analytics experience</span></div>
         <div class="stat"><b>100M+</b><span>records modeled</span></div>
-        <div class="stat"><b>15M</b><span>consumers per campaign</span></div>
+        <div class="stat"><b>12.5M</b><span>consumers per sitewide sale</span></div>
         <div class="stat"><b>R² 0.94</b><span>visitor forecast accuracy</span></div>
       </div>
     </div>
@@ -231,7 +231,7 @@
       <div class="about">
         <div>
           <p>I started in operations analytics at the <strong>Florida Department of Revenue</strong>, working with more than 100 million regulated records where accuracy wasn't optional. My forecasts fed an $850M state budget. At <strong>Southern Glazer's</strong>, I moved into demand forecasting and analytics that sales and operations leaders used to make decisions.</p>
-          <p>After earning my M.S. in Applied Data Science from <strong>UNC Chapel Hill</strong>, I joined <strong>Covetrus</strong> as a data scientist. There I run experiments and optimization models for campaigns that reach about 15 million consumers.</p>
+          <p>After earning my M.S. in Applied Data Science from <strong>UNC Chapel Hill</strong>, I joined <strong>Covetrus</strong> as a data scientist. There I run experiments and optimization models for campaigns that reach about 12.5 million consumers.</p>
           <p>Now I'm bringing that toolkit to <strong>healthcare</strong>. The core questions are ones I already work on every day: who is most likely to benefit from an intervention, did the intervention work, and how do you explain a model to the people acting on it. My MIMIC-IV readmission project is where I'm applying that to clinical data.</p>
         </div>
         <dl class="facts">
@@ -257,14 +257,14 @@
         <p>Predicting 30-day hospital readmission for adult inpatients using MIMIC-IV, a credentialed-access clinical database from Beth Israel Deaconess Medical Center. The goal is a model that shows care teams why a patient is at risk, not just a score.</p>
         <ul class="metrics">
           <li>Defined a 528,634-admission cohort (216,787 patients) from 546,038 raw admissions; 30-day readmission rate of 20.5%</li>
-          <li>Found prior hospital utilization is the strongest signal by a wide margin (AUROC 0.65) — readmission risk ranges from 14% with no prior admissions in the past year to 56% with six or more</li>
+          <li>In the EDA, prior hospital utilization was the strongest single numeric signal (AUROC 0.65), with readmission risk ranging from 14% with no prior admissions in the past year to 56% with six or more</li>
           <li>Patients readmitted within 30 days die within the following year at nearly 3x the rate of first-time admissions (19.1% vs. 7.3%), even after excluding in-hospital deaths</li>
           <li>Built a calibrated XGBoost model on a time-based, patient-level split (trained on 2008 to 2016, tested on 2017 to 2022): test AUROC 0.750 against 0.724 for logistic regression; isotonic calibration brought mean predicted risk from 27.7% to the observed 18.3%</li>
           <li>Flagging the highest-risk 10% of discharges identifies a group with 53% readmission (versus 18.3% overall) and captures 29% of all readmissions</li>
           <li>Used SHAP and feature-group ablation to explain the drivers (primary diagnosis, prior-year admissions, time since last discharge), checked subgroup performance and calibration, and found a neural-net blend added only +0.003 AUROC</li>
         </ul>
         <div class="tags">
-          <span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">EHR data</span>
+          <span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">PyTorch</span><span class="tag">EHR data</span>
         </div>
         <div class="links">
           <a href="https://github.com/quintonmwilson/mimic-iv-readmission" target="_blank" rel="noopener">Code, EDA and model on GitHub →</a>
@@ -338,9 +338,10 @@
           <h3>Data Scientist</h3>
           <p class="org">Covetrus (animal health technology) · Remote</p>
           <ul>
-            <li>Built a regression forecasting and quadratic optimization model for marketing spend across 4 audience segments, cutting planning time ~30% with forecasts within ~5% of budget.</li>
-            <li>Run A/B and multivariate experiments and segmentation for campaigns reaching ~15M consumers per send, supporting ~$4.5M in monthly gross profit.</li>
-            <li>Refactored legacy SQL segmentation logic for ~25% faster runtime and delivered a migration recommendation to leadership.</li>
+            <li>Designed and analyzed randomized test and control promotions for audiences of up to 4M consumers; offers lifted conversion 15 to 17% (p &le; 0.02), with cost per incremental customer reported against goal.</li>
+            <li>Found that historical "no offer" comparisons were biased by targeted assignment and rebuilt the reads at the customer level; a 28-day follow-up showed 16 to 22% sale-time lifts were largely pulled-forward demand, falling to near zero within four weeks.</li>
+            <li>Own end-to-end sitewide sale execution for ~12.5M consumers; built a sale forecaster with an audience-allocation optimizer (~5% median backtest error on typical sales).</li>
+            <li>Rewrote the legacy results pipeline as a single-pass SQL model (~25% faster) that matched legacy logic row for row and fixed a silent freeze that had understated long-term revenue across 13 sales.</li>
           </ul>
         </div>
       </div>
